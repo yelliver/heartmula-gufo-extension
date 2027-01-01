@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "name": "heartmula",
+  "version": "0.1.0",
+  "api_version": ">= 0.3.141",
+  "entry": "heartmula_register",
+  "registration_target": "gufo_heartmula",
+  "depends": [],
+  "platforms": [
+    "windows"
+  ],
+  "providers": [
+    {
+      "id": "heartmula",
+      "capability": "audio_generation",
+      "keys": [
+        "safetensors:heartmula",
+        "safetensors:HeartMuLa"
+      ],
+      "model_ids": [
+        "heartmula-3b"
+      ],
+      "target": "gufo_heartmula_hip",
+      "entry": "heartmula_provider_register"
+    }
+  ],
+  "options": [
+    {
+      "name": "--heartcodec-model",
+      "type": "path",
+      "commands": [
+        "serve audio-generation"
+      ],
+      "providers": [
+        "heartmula"
+      ],
+      "help": "HeartCodec decoder directory (default: codec/ in the model, else HeartCodec-oss-20260123 or HeartCodec-oss beside it)"
+    },
+    {
+      "name": "--heartmula-tokenizer",
+      "type": "path",
+      "commands": [
+        "serve audio-generation"
+      ],
+      "providers": [
+        "heartmula"
+      ],
+      "help": "Directory with tokenizer.json and gen_config.json (default: tokenizer/ in the model, else HeartMuLaGen or the directory beside it)"
+    }
+  ],
+  "models": [
+    {
+      "id": "heartmula-3b",
+      "provider": "heartmula",
+      "license": "apache-2.0",
+      "description": "HeartMuLa 3B (happy new year) with the HeartCodec 20260123 decoder, safetensors: style tags and lyrics to a 48 kHz stereo song",
+      "components": [
+        {
+          "role": "weights",
+          "option": "--model",
+          "install": "required",
+          "entry": ".",
+          "source": {
+            "hf": "HeartMuLa/HeartMuLa-oss-3B-happy-new-year",
+            "revision": "0fb70412833981ee706a7254c18c538f9b2dc150"
+          }
+        },
+        {
+          "role": "codec",
+          "option": "--heartcodec-model",
+          "install": "required",
+          "entry": ".",
+          "source": {
+            "hf": "HeartMuLa/HeartCodec-oss-20260123",
+            "revision": "58ec14fd02a123316e4fdaa9fe49fa7a902d1a6f"
+          }
+        },
+        {
+          "role": "tokenizer",
+          "option": "--heartmula-tokenizer",
+          "install": "required",
+          "entry": ".",
+          "source": {
+            "hf": "HeartMuLa/HeartMuLaGen",
+            "revision": "1f9ce19c1b55ccbee30eb6f964ed799c299837ba"
+          }
+        }
+      ]
+    }
+  ],
+  "targets": {
+    "gufo_heartmula": {
+      "requires": []
+    },
+    "gufo_heartmula_hip": {
+      "requires": [
+        "hip"
+      ]
+    },
+    "heartmula_cpu_test": {
+      "requires": [
+        "testing"
+      ],
+      "role": "test"
+    },
+    "heartmula_tokenizer_test": {
+      "requires": [
+        "testing"
+      ],
+      "role": "test"
+    },
+    "heartmula_codec_oracle_test": {
+      "requires": [
+        "testing"
+      ],
+      "role": "test"
+    },
+    "heartmula_hip_ops_test": {
+      "requires": [
+        "hip",
+        "testing"
+      ],
+      "role": "test"
+    },
+    "heartmula_lm_oracle_test": {
+      "requires": [
+        "testing"
+      ],
+      "role": "test"
+    }
+  },
+  "packages": [
+    {
+      "nix": "icu",
+      "windows": "icu"
+    }
+  ],
+  "licenses": [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "production_paths": {
+    "include": [
+      "**/*.cpp",
+      "**/*.hpp",
+      "**/*.hip",
+      "extension.*",
+      "models.lock.json"
+    ],
+    "exclude": [
+      "tests/",
+      "reference/"
+    ]
+  }
+}

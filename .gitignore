@@ -1,0 +1,8 @@
+build/
+oracle/
+__pycache__/
+CMakeUserPresets.json
+*.obj
+*.lib
+*.exp
+ckpt/

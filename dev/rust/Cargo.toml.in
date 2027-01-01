@@ -1,0 +1,14 @@
+[package]
+name = "gufo-host-dev"
+version = "0.0.0"
+edition = "2021"
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+gufo-json = { path = "@GUFO_SOURCE_DIR@/src/formats/json" }
+gufo-gguf = { path = "@GUFO_SOURCE_DIR@/src/formats/gguf" }
+gufo-safetensors = { path = "@GUFO_SOURCE_DIR@/src/formats/safetensors" }
+
+[workspace]

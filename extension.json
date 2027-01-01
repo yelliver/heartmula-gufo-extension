@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "heartmula",
   "version": "0.1.0",
-  "api_version": ">= 0.3.141",
+  "api_version": ">= 0.3.144",
   "entry": "heartmula_register",
   "registration_target": "gufo_heartmula",
   "depends": [],

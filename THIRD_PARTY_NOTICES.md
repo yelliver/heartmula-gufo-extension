@@ -11,6 +11,13 @@
 - `reference/prompt_cases.json` holds token ids that the released
   `tokenizer.json` gives for texts written for this repository.
 
+## Tokenizer
+
+`gufo model install` downloads `tokenizer.json` from `HeartMuLa/HeartMuLaGen`,
+which is tagged Apache 2.0. Its vocabulary and merges are those of the Llama 3
+tokenizer, which Meta publishes under the Meta Llama 3 Community License. The
+file is not part of this repository.
+
 ## gufo
 
 The split pattern in `tokenizer.cpp` is adapted from the YuE2 tokenizer of

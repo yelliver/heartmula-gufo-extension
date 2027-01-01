@@ -1,0 +1,193 @@
+{
+  "schema": "gufo-benchmarks/2",
+  "model": {
+    "id": "heartmula",
+    "name": "HeartMuLa",
+    "short": "HeartMuLa",
+    "category": "music",
+    "class": "studio",
+    "summary": "HeartMuLa song generation (semantic codec tokens, HeartCodec flow and waveform decode) from style tags and lyrics: stage times of one fixed song, loading and peak memory on gfx1151.",
+    "format": "FP32 safetensors",
+    "variants": {
+      "default": {
+        "label": "FP32"
+      }
+    }
+  },
+  "hosts": {
+    "61bd6783d240a040fdf1d9d018ef0e4b48a0a53f735480bc2738ebc65a3f1578": {
+      "cppStandard": "C++20",
+      "cpuArchitecture": "x86_64",
+      "cpuLogicalCores": 32,
+      "cpuModel": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+      "cpuPhysicalCores": 16,
+      "cxxCompiler": "Clang 24.0.0",
+      "gpuArchitecture": "gfx1151",
+      "gpuComputeUnits": 20,
+      "gpuDriver": "AMD display driver",
+      "gpuName": "AMD Radeon(TM) 8060S Graphics",
+      "gpuPciId": "unavailable",
+      "kernelRelease": "10.0.26300",
+      "memoryTotalBytes": 34014564352,
+      "memoryType": "LPDDR5X (Unified)",
+      "rocmVersion": "10.1.0",
+      "schemaVersion": "1.0.0",
+      "platform": "Strix Halo"
+    }
+  },
+  "engines": {
+    "gufo": {
+      "name": "Gufo",
+      "role": "subject"
+    }
+  },
+  "runs": {
+    "gufo-2027-01-01-f13b66b-song": {
+      "engine": "gufo",
+      "version": "39d102f590caa6fb9a6d5a15fbdf1371c3deb654",
+      "dirty": false,
+      "build": "windows-release",
+      "date": "2027-01-01",
+      "host": "61bd6783d240a040fdf1d9d018ef0e4b48a0a53f735480bc2738ebc65a3f1578",
+      "command": [
+        "gufo",
+        "serve",
+        "audio-generation",
+        "--model",
+        "heartmula-3b",
+        "--port",
+        "8125"
+      ],
+      "extension": {
+        "name": "heartmula",
+        "version": "0.1.0",
+        "revision": "f13b66bb531a3472463f324bdad14f86f4e194a8"
+      },
+      "notes": [
+        "one song: POST /v1/audio/music with prompt piano,happy,romantic, [Verse] lyrics (36 prompt tokens), duration 240 and seed 42; the model ended the song at 34.32 s of audio, 429 frames",
+        "one song: median of 3 requests on one server after 1 discarded warm-up; wall is the client's time to the finished job, polled every 100 ms; the stage times (prompt_encode_s, semantic_s, audio_decode_s) are the job's telemetry",
+        "one song: every request returned the same audio bytes",
+        "loading: median of 3 cold starts; readiness = HTTP 200 on /ready; the page cache was not dropped between starts",
+        "memory: the server's own device-global hipMemGetInfo at the end of every request (device_used_mib in the telemetry), 13444 MiB in all four requests and 11954 MiB at the load; an outside process's hipMemGetInfo does not see the server's allocations on Windows, and the host RSS reports 0 (rss_mib=0), so the device number is the footprint: unified memory, the weights are copied to the device"
+      ]
+    }
+  },
+  "suites": [
+    {
+      "id": "single-request",
+      "title": "One fixed song",
+      "fixed": {},
+      "axes": [
+        "workload"
+      ],
+      "metrics": [
+        "wall_s",
+        "prompt_encode_s",
+        "semantic_s",
+        "audio_decode_s",
+        "rtf",
+        "realtime_speed_x"
+      ],
+      "results": [
+        {
+          "engine": "gufo",
+          "params": {
+            "workload": "seed 42, 36 prompt tokens, 34.32 s of audio"
+          },
+          "status": "measured",
+          "metrics": {
+            "wall_s": {
+              "value": 43.86,
+              "sd": 0.23,
+              "n": 3,
+              "digits": 2
+            },
+            "prompt_encode_s": {
+              "value": 0.29,
+              "sd": 0.01,
+              "n": 3,
+              "digits": 2
+            },
+            "semantic_s": {
+              "value": 22.65,
+              "sd": 0.19,
+              "n": 3,
+              "digits": 2
+            },
+            "audio_decode_s": {
+              "value": 20.78,
+              "sd": 0.08,
+              "n": 3,
+              "digits": 2
+            },
+            "rtf": {
+              "value": 1.278,
+              "n": 3
+            },
+            "realtime_speed_x": {
+              "value": 0.783,
+              "n": 3
+            }
+          },
+          "run": "gufo-2027-01-01-f13b66b-song"
+        }
+      ]
+    },
+    {
+      "id": "loading",
+      "title": "Loading time",
+      "fixed": {},
+      "axes": [
+        "model_variant"
+      ],
+      "metrics": [
+        "load_ready_s"
+      ],
+      "results": [
+        {
+          "engine": "gufo",
+          "params": {
+            "model_variant": "default"
+          },
+          "status": "measured",
+          "metrics": {
+            "load_ready_s": {
+              "value": 9.47,
+              "sd": 0.27,
+              "n": 3,
+              "digits": 2
+            }
+          },
+          "run": "gufo-2027-01-01-f13b66b-song"
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "Memory occupation",
+      "fixed": {},
+      "axes": [
+        "workload"
+      ],
+      "metrics": [
+        "peak_resident_bytes"
+      ],
+      "results": [
+        {
+          "engine": "gufo",
+          "params": {
+            "workload": "seed 42, 36 prompt tokens, 34.32 s of audio"
+          },
+          "status": "measured",
+          "metrics": {
+            "peak_resident_bytes": {
+              "value": 14097055744,
+              "n": 3
+            }
+          },
+          "run": "gufo-2027-01-01-f13b66b-song"
+        }
+      ]
+    }
+  ]
+}

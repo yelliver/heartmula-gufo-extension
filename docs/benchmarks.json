@@ -7,10 +7,10 @@
     "category": "music",
     "class": "studio",
     "summary": "HeartMuLa song generation (semantic codec tokens, HeartCodec flow and waveform decode) from style tags and lyrics: stage times of one fixed song, loading and peak memory on gfx1151.",
-    "format": "FP32 safetensors",
+    "format": "FP32 safetensors; the language model runs in BF16, the codec in FP32",
     "variants": {
       "default": {
-        "label": "FP32"
+        "label": "BF16"
       }
     }
   },

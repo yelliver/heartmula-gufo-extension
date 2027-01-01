@@ -12,12 +12,12 @@ The model ends the song after 34.32 s of audio, or 429 frames.
 
 | Stage | Median of three |
 | --- | ---: |
-| Prompt | 0.29 s |
-| Language model | 22.65 s |
-| Audio decoder | 20.78 s |
-| **Total** | **43.86 s** |
+| Prompt | 0.28 s |
+| Language model | 21.76 s |
+| Audio decoder | 19.70 s |
+| **Total** | **41.82 s** |
 
-The total is 1.28 times the song's length, with a standard deviation of 0.23 s.
+The total is 1.22 times the song's length, with a standard deviation of 0.02 s.
 It is the client's time until the job is finished, polled every 100 ms, after
 one discarded warm-up request. The stage times come from the job's telemetry.
 All requests returned identical audio.
@@ -26,7 +26,7 @@ All requests returned identical audio.
 
 | Measurement | Result |
 | --- | ---: |
-| Loading, median of three starts | 9.47 s |
+| Loading, median of three starts | 12.60 s |
 | GPU memory after loading | 11,954 MiB |
 | GPU memory after the song | 13,444 MiB |
 

@@ -42,12 +42,12 @@
     }
   },
   "runs": {
-    "gufo-2027-01-01-f13b66b-song": {
+    "gufo-2027-01-02-7712b11-song": {
       "engine": "gufo",
-      "version": "39d102f590caa6fb9a6d5a15fbdf1371c3deb654",
+      "version": "69aac66a943bd7b22bd56af07f8101290d754e1d",
       "dirty": false,
-      "build": "windows-release",
-      "date": "2027-01-01",
+      "build": "heart",
+      "date": "2027-01-02",
       "host": "61bd6783d240a040fdf1d9d018ef0e4b48a0a53f735480bc2738ebc65a3f1578",
       "command": [
         "gufo",
@@ -61,7 +61,7 @@
       "extension": {
         "name": "heartmula",
         "version": "0.1.0",
-        "revision": "f13b66bb531a3472463f324bdad14f86f4e194a8"
+        "revision": "7712b1108cee1041c425eb63afcb9263749b2697"
       },
       "notes": [
         "one song: POST /v1/audio/music with prompt piano,happy,romantic, [Verse] lyrics (36 prompt tokens), duration 240 and seed 42; the model ended the song at 34.32 s of audio, 429 frames",
@@ -97,39 +97,39 @@
           "status": "measured",
           "metrics": {
             "wall_s": {
-              "value": 43.86,
-              "sd": 0.23,
+              "value": 41.82,
+              "sd": 0.02,
               "n": 3,
               "digits": 2
             },
             "prompt_encode_s": {
-              "value": 0.29,
+              "value": 0.28,
               "sd": 0.01,
               "n": 3,
               "digits": 2
             },
             "semantic_s": {
-              "value": 22.65,
-              "sd": 0.19,
+              "value": 21.76,
+              "sd": 0.04,
               "n": 3,
               "digits": 2
             },
             "audio_decode_s": {
-              "value": 20.78,
-              "sd": 0.08,
+              "value": 19.7,
+              "sd": 0.01,
               "n": 3,
               "digits": 2
             },
             "rtf": {
-              "value": 1.278,
+              "value": 1.219,
               "n": 3
             },
             "realtime_speed_x": {
-              "value": 0.783,
+              "value": 0.821,
               "n": 3
             }
           },
-          "run": "gufo-2027-01-01-f13b66b-song"
+          "run": "gufo-2027-01-02-7712b11-song"
         }
       ]
     },
@@ -152,13 +152,13 @@
           "status": "measured",
           "metrics": {
             "load_ready_s": {
-              "value": 9.47,
-              "sd": 0.27,
+              "value": 12.6,
+              "sd": 4.05,
               "n": 3,
               "digits": 2
             }
           },
-          "run": "gufo-2027-01-01-f13b66b-song"
+          "run": "gufo-2027-01-02-7712b11-song"
         }
       ]
     },
@@ -185,7 +185,7 @@
               "n": 3
             }
           },
-          "run": "gufo-2027-01-01-f13b66b-song"
+          "run": "gufo-2027-01-02-7712b11-song"
         }
       ]
     }

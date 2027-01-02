@@ -95,8 +95,9 @@ to 12 bits without loss. The same request and seed give the same audio. See
 
 ## Differences from the official program
 
-- Activations stay in FP32; the official program rounds them to BF16. Both round
-  the language model's FP32 weights to BF16 when they load them.
+- The language model's activations stay in FP32; the official program rounds them
+  to BF16. The weights have the same precision in both: BF16 in the language
+  model and FP32 in the audio decoder.
 - Audio token 8192, which is neither a code nor an end token, is never drawn.
 - Guidance below 1 is refused.
 - A literal special token in the tags or lyrics, such as `<|end_of_text|>`, is
